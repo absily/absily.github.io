@@ -1,0 +1,24 @@
+name: Import Arabic CRPD treaty
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/rights-import.yml'
+      - 'rights/import_convention.py'
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils
+      - run: python3 rights/import_convention.py
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add rights/convention.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Import official Arabic CRPD articles'
+            git push
+          fi
