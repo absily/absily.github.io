@@ -1,27 +1,60 @@
-import json,re,urllib.request,subprocess,tempfile,pathlib
-url="https://digitallibrary.un.org/record/588742/files/A_RES_61_106-AR.pdf"
-req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"})
-with tempfile.TemporaryDirectory() as d:
- p=pathlib.Path(d)/"source.pdf"
- p.write_bytes(urllib.request.urlopen(req,timeout=60).read())
- assert p.read_bytes().startswith(b"%PDF"), "Not a PDF"
- raw=subprocess.check_output(["pdftotext","-raw",str(p),"-"],text=True)
- raw=raw.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩","0123456789"))
- raw=re.sub(r"[\u200e\u200f\u202a-\u202e\u2066-\u2069]","",raw)
- raw=re.sub(r"(?m)^\s*A/RES/61/106\s*$|^\s*\d{1,2}\s*$","",raw)
- raw=raw.replace("\x0c","\n")
- matches=list(re.finditer(r"(?m)^\s*المادة\s+(\d{1,2})\s*$",raw))
- for i,m in enumerate(matches):
-  if [int(x.group(1)) for x in matches[i:i+50]]==list(range(1,51)):
-   chosen=matches[i:i+50]
-   break
- else: raise ValueError("Could not identify 50 sequential articles; no data published")
- result={}
- for i,m in enumerate(chosen):
-  end=chosen[i+1].start() if i<49 else (matches[matches.index(m)+1].start() if matches.index(m)+1<len(matches) else len(raw))
-  part=raw[m.end():end].strip()
-  if i==49: part=re.split(r"المرفق الثاني|البروتوكول الاختياري",part)[0].strip()
-  assert len(part)>25, f"Article {i+1} is incomplete"
-  result[str(i+1)]=part
- assert "الغرض" in result["1"] and "حجية" in result["50"]
- pathlib.Path("rights/convention.json").write_text(json.dumps({"source":url,"articles":result},ensure_ascii=False,indent=2),encoding="utf-8")
+import json,re,urllib.request,pathlib,html
+from html.parser import HTMLParser
+
+class Reader(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts=[]
+        self.ignore=0
+    def handle_starttag(self,tag,attrs):
+        if tag in ('script','style'): self.ignore+=1
+        if tag in ('p','br','div','h1','h2','h3','h4','tr','li','blockquote'): self.parts.append('\n')
+    def handle_endtag(self,tag):
+        if tag in ('script','style'): self.ignore=max(0,self.ignore-1)
+        if tag in ('p','div','h1','h2','h3','h4','tr','li','blockquote'): self.parts.append('\n')
+    def handle_data(self,data):
+        if not self.ignore: self.parts.append(data)
+
+urls=[
+ 'https://hrlibrary.umn.edu/arabic/CONVRightsPersonsWithDisabilities.html',
+ 'https://hrlibrary.law.umn.edu/arabic/CONVRightsPersonsWithDisabilities.html',
+ 'https://nhrclb.org/convention-on-the-rights-of-persons-with-disabilities'
+]
+for url in urls:
+    try:
+        req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
+        with urllib.request.urlopen(req,timeout=40) as response:
+            data=response.read()
+        for enc in ('utf-8-sig','windows-1256','iso-8859-6'):
+            try:
+                doc=data.decode(enc)
+                if 'المادة' in doc: break
+            except UnicodeError: continue
+        p=Reader()
+        p.feed(doc)
+        raw=''.join(p.parts).replace('\xa0',' ').replace('\u200f','').replace('\u200e','')
+        raw=raw.translate(str.maketrans('٠١٢٣٤٥٦٧٨٩','0123456789'))
+        raw=re.sub(r'[ \t]+',' ',raw)
+        raw=re.sub(r'\n[ \t]*\n+','\n',raw)
+        matches=list(re.finditer(r'(?m)^[ \t]*المادة[ \t]*\(?([0-9]{1,2})\)?[ \t]*[:\-–—]?[ \t]*',raw))
+        chosen=next((matches[i:i+50] for i in range(len(matches)-49) if [int(m.group(1)) for m in matches[i:i+50]]==list(range(1,51))),None)
+        if not chosen: raise ValueError('Missing sequential headings: '+str([m.group(1) for m in matches]))
+        articles={}
+        for i,m in enumerate(chosen):
+            end=chosen[i+1].start() if i<49 else len(raw)
+            part=raw[m.end():end].strip()
+            if i==49:
+                part=re.split(r'(?m)^\s*(?:________________|المصدر|البروتوكول الاختياري|العودة إلى|حقوق النشر|وثيقة الأمم المتحدة|[*]+\s*وثيقة)',part)[0].strip()
+                ending=re.search(r'(?:لهذه الاتفاقية|للاتفاقية)\s*[\u002e\u060c]?',part)
+                if ending: part=part[:ending.end()]
+            assert len(part)>30, f'Article {i+1} is incomplete'
+            articles[str(i+1)]=part
+        assert 'الغرض' in articles['1'] and 'حجية' in articles['50'] and 'تتساوى' in articles['50']
+        output={'source':url,'official':'https://docs.un.org/ar/A/RES/61/106','articles':articles}
+        pathlib.Path('rights/convention.json').write_text(json.dumps(output,ensure_ascii=False,indent=2),encoding='utf-8')
+        print('Imported all 50 articles',url, sum(map(len,articles.values())))
+        break
+    except Exception as e:
+        print(url,repr(e))
+else:
+    raise RuntimeError('No validated source available')
