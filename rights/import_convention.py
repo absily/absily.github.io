@@ -21,7 +21,7 @@ with tempfile.TemporaryDirectory() as d:
   end=chosen[i+1].start() if i<49 else (matches[matches.index(m)+1].start() if matches.index(m)+1<len(matches) else len(raw))
   part=raw[m.end():end].strip()
   if i==49: part=re.split(r"المرفق الثاني|البروتوكول الاختياري",part)[0].strip()
-  assert len(part)>25 and "الإعاقة" in part or i>=40
+  assert len(part)>25, f"Article {i+1} is incomplete"
   result[str(i+1)]=part
  assert "الغرض" in result["1"] and "حجية" in result["50"]
  pathlib.Path("rights/convention.json").write_text(json.dumps({"source":url,"articles":result},ensure_ascii=False,indent=2),encoding="utf-8")
