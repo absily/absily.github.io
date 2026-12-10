@@ -1,0 +1,24 @@
+name: Update rights treaty atlas
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'rights/import_atlas.py'
+      - '.github/workflows/rights-atlas.yml'
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 rights/import_atlas.py
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add rights/atlas-data.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update UN treaty atlas data'
+            git pull --rebase
+            git push
+          fi
