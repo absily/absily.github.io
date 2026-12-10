@@ -95,7 +95,18 @@
       "code": "MR",
       "name": "موريتانيا",
       "treaty": "Mauritania",
-      "laws": [],
+      "laws": [
+        {
+          "title": "الأمر القانوني 2006-043 المتعلق بترقية وحماية الأشخاص ذوي الإعاقة",
+          "year": 2006,
+          "url": "https://fonctionpublique.gov.mr/fr/techriye",
+          "source": "وزارة الوظيفة العمومية والعمل الموريتانية",
+          "official": true,
+          "status": "مرجع حكومي",
+          "note": "فهرس حكومي يتضمن الوثيقة بالفرنسية؛ الترجمة العربية تحتاج مراجعة.",
+          "review": "source-identified"
+        }
+      ],
       "research": "https://www.un.org/development/desa/disabilities/disability-laws-and-acts-by-country-area.html"
     },
     {
@@ -171,7 +182,28 @@
       "code": "BH",
       "name": "البحرين",
       "treaty": "Bahrain",
-      "laws": [],
+      "laws": [
+        {
+          "title": "قانون رقم 74 لسنة 2006 بشأن رعاية وتأهيل وتشغيل الأشخاص ذوي الإعاقة",
+          "year": 2006,
+          "url": "https://www.lloc.gov.bh/En/Legislation/id/K7406",
+          "source": "هيئة التشريع والرأي القانوني",
+          "official": true,
+          "status": "مرجع حكومي",
+          "note": "البوابة الرسمية تسجل خمسة تعديلات؛ تجب مراجعتها.",
+          "review": "source-identified"
+        },
+        {
+          "title": "فهرس تعديلات القانون 74 لسنة 2006",
+          "year": null,
+          "url": "https://lloc.gov.bh/En/Legislation/Amendments/K7406",
+          "source": "هيئة التشريع والرأي القانوني",
+          "official": true,
+          "status": "مرجع حكومي",
+          "note": "فهرس التعديلات وليس نصا موحدا.",
+          "review": "source-identified"
+        }
+      ],
       "research": "https://www.un.org/development/desa/disabilities/disability-laws-and-acts-by-country-area.html"
     },
     {
@@ -214,21 +246,64 @@
       "code": "PS",
       "name": "فلسطين",
       "treaty": "State of Palestine",
-      "laws": [],
+      "laws": [
+        {
+          "title": "قانون رقم 4 لسنة 1999 بشأن حقوق المعوقين",
+          "year": 1999,
+          "url": "https://mjr.ogb.gov.ps/Decrees/Details/26925",
+          "source": "ديوان الجريدة الرسمية الفلسطينية",
+          "official": true,
+          "status": "مرجع حكومي",
+          "note": "تراجع التعديلات والنطاق الجغرافي للتطبيق.",
+          "review": "source-identified"
+        },
+        {
+          "title": "قرار مجلس الوزراء رقم 40 لسنة 2004 باللائحة التنفيذية لقانون حقوق المعوقين",
+          "year": 2004,
+          "url": "https://www.moh.gov.ps/portal/40-2004/",
+          "source": "وزارة الصحة الفلسطينية",
+          "official": true,
+          "status": "مرجع حكومي",
+          "note": "لائحة تنفيذية مرتبطة بالقانون 4 لسنة 1999.",
+          "review": "source-identified"
+        }
+      ],
       "research": "https://www.un.org/development/desa/disabilities/disability-laws-and-acts-by-country-area.html"
     },
     {
       "code": "LB",
       "name": "لبنان",
       "treaty": "Lebanon",
-      "laws": [],
+      "laws": [
+        {
+          "title": "قانون رقم 220 لسنة 2000 بشأن حقوق الأشخاص المعوقين",
+          "year": 2000,
+          "url": "https://lebaneselegislation.com/law/244186/",
+          "source": "قاعدة التشريعات اللبنانية",
+          "official": false,
+          "status": "مرجع بحثي أو قانوني",
+          "note": "مرجع النص؛ يحتاج إلى المطابقة مع الجريدة الرسمية.",
+          "review": "source-identified"
+        }
+      ],
       "research": "https://www.un.org/development/desa/disabilities/disability-laws-and-acts-by-country-area.html"
     },
     {
       "code": "SY",
       "name": "سوريا",
       "treaty": "Syrian Arab Republic",
-      "laws": [],
+      "laws": [
+        {
+          "title": "المرسوم التشريعي رقم 19 لسنة 2024 بشأن حقوق الأشخاص ذوي الإعاقة",
+          "year": 2024,
+          "url": "https://natlex.ilo.org/dyn/natlex2/r/natlex/fe/details?p3_isn=116746",
+          "source": "NATLEX — منظمة العمل الدولية",
+          "official": false,
+          "status": "مرجع بحثي أو قانوني",
+          "note": "توجد أعمال لإعداد تشريع بديل وفق سانا؛ يلزم التحقق من صدوره.",
+          "review": "source-identified"
+        }
+      ],
       "research": "https://www.un.org/development/desa/disabilities/disability-laws-and-acts-by-country-area.html"
     },
     {
@@ -250,35 +325,110 @@
       "code": "YE",
       "name": "اليمن",
       "treaty": "Yemen",
-      "laws": [],
+      "laws": [
+        {
+          "title": "قانون رقم 61 لسنة 1999 بشأن رعاية وتأهيل المعاقين",
+          "year": 1999,
+          "url": "https://agoye.gov.ye/page.php?id=326",
+          "source": "النيابة العامة اليمنية",
+          "official": true,
+          "status": "مرجع حكومي",
+          "note": "تراجع اللوائح والتعديلات والنطاق العملي للتطبيق.",
+          "review": "source-identified"
+        },
+        {
+          "title": "قرار رئيس مجلس الوزراء رقم 284 لسنة 2002 بشأن اللائحة التنفيذية للقانون 61 لسنة 1999",
+          "year": 2002,
+          "url": "https://www.en.yehwrf.org/news/news/32",
+          "source": "صندوق رعاية وتأهيل المعاقين",
+          "official": true,
+          "status": "مرجع حكومي",
+          "note": "لائحة تنفيذية تحتاج إلى مراجعة التعديلات.",
+          "review": "source-identified"
+        }
+      ],
       "research": "https://www.un.org/development/desa/disabilities/disability-laws-and-acts-by-country-area.html"
     },
     {
       "code": "SD",
       "name": "السودان",
       "treaty": "Sudan",
-      "laws": [],
+      "laws": [
+        {
+          "title": "قانون الأشخاص ذوي الإعاقة القومي لسنة 2017",
+          "year": 2017,
+          "url": "https://e-inclusion.unescwa.org/index.php/resources/1071",
+          "source": "الإسكوا — منصة الإدماج الرقمي",
+          "official": false,
+          "status": "مرجع بحثي أو قانوني",
+          "note": "مرجع أممي يتيح وثيقة القانون؛ تراجع التطورات القانونية اللاحقة.",
+          "review": "source-identified"
+        }
+      ],
       "research": "https://www.un.org/development/desa/disabilities/disability-laws-and-acts-by-country-area.html"
     },
     {
       "code": "SO",
       "name": "الصومال",
       "treaty": "Somalia",
-      "laws": [],
+      "laws": [
+        {
+          "title": "قانون حماية حقوق الأشخاص ذوي الإعاقة رقم 29 لسنة 2024",
+          "year": 2024,
+          "url": "https://natlex.ilo.org/dyn/natlex2/r/natlex/fe/results?clear=2&p2_country_filter=SOM&p2_home_flag=Y",
+          "source": "NATLEX — منظمة العمل الدولية",
+          "official": false,
+          "status": "مرجع بحثي أو قانوني",
+          "note": "فهرس تشريعي؛ تؤكد بعثة الأمم المتحدة توقيع القانون في 2024، ويلزم الحصول على النص الكامل.",
+          "review": "source-identified"
+        }
+      ],
       "research": "https://www.un.org/development/desa/disabilities/disability-laws-and-acts-by-country-area.html"
     },
     {
       "code": "DJ",
       "name": "جيبوتي",
       "treaty": "Djibouti",
-      "laws": [],
+      "laws": [
+        {
+          "title": "قانون 151/AN/22/8ème L بشأن تعزيز وحماية حقوق الأشخاص ذوي الاحتياجات الخاصة",
+          "year": 2022,
+          "url": "https://www.journalofficiel.dj/texte-juridique/loi-n151-an-22-8eme-l-abrogeant-et-remplacant-les-dispositions-de-la-loi-n207-an-17-7eme-l-relative-a-la-promotion-et-a-la-protection-des-droits-des-personnes-a-besoins-speciaux/",
+          "source": "الجريدة الرسمية لجيبوتي",
+          "official": true,
+          "status": "مرجع حكومي",
+          "note": "يستبدل القانون 207/AN/17/7ème L؛ العنوان العربي ترجمة وصفية.",
+          "review": "source-identified"
+        },
+        {
+          "title": "قانون 168/AN/22/8ème L بإنشاء صندوق دعم الإعاقة",
+          "year": 2022,
+          "url": "https://www.journalofficiel.dj/arabe/texte-juridique/loi-n168-an-22-8eme-l-portant-creation-du-fonds-de-soutien-pour-le-handicap-fsh/",
+          "source": "الجريدة الرسمية لجيبوتي",
+          "official": true,
+          "status": "مرجع حكومي",
+          "note": "تشريع مكمل؛ العنوان العربي ترجمة وصفية.",
+          "review": "source-identified"
+        }
+      ],
       "research": "https://www.un.org/development/desa/disabilities/disability-laws-and-acts-by-country-area.html"
     },
     {
       "code": "KM",
       "name": "جزر القمر",
       "treaty": "Comoros",
-      "laws": [],
+      "laws": [
+        {
+          "title": "قانون 22 ديسمبر 2014 بشأن تعزيز وحماية حقوق الأشخاص ذوي الإعاقة",
+          "year": 2014,
+          "url": "https://justice.gouv.km/texte/loi-du-22-decembre-2014-portant-loi-relative-a-la-promotion-et-a-la-protection-des-droits-des-personnes-handicapees/",
+          "source": "وزارة العدل في جزر القمر",
+          "official": true,
+          "status": "مرجع حكومي",
+          "note": "النص بالفرنسية؛ العنوان العربي ترجمة وصفية.",
+          "review": "source-identified"
+        }
+      ],
       "research": "https://www.un.org/development/desa/disabilities/disability-laws-and-acts-by-country-area.html"
     }
   ]
