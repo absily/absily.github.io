@@ -1,0 +1,25 @@
+name: Store rights logo locally
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/rights-logo.yml'
+permissions:
+  contents: write
+jobs:
+  logo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl --fail --location --retry 3 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhDjibpSWEMVOSjefouuz6SKYWXIoikq8hVdxtFFzVEsGa0wfFGW506OQh_1JgZ6KyPI0waU3CAjlF1VFHUu336hIvQTIFleIMfNfKYxCq8A8xEFHs079dW9IwvTSPJVBBDYUw2yQRNV0KxY02G8vFuUA8qd7lUgb8RmZ7704wXt3RmvJneGfklVJarb6Yq/s1600/4bdf0d43-72f9-4d04-bf61-0532d5090c7f.png' -o /tmp/rights-logo.png
+          python3 -c "from pathlib import Path; p=Path('/tmp/rights-logo.png'); assert p.read_bytes().startswith(bytes.fromhex('89504e470d0a1a0a'))"
+          cp /tmp/rights-logo.png rights/logo.png
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add rights/logo.png
+          if ! git diff --cached --quiet; then
+            git commit -m 'Store original rights logo locally'
+            git pull --rebase
+            git push
+          fi
