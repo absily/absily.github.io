@@ -1,0 +1,25 @@
+name: Import national legislation texts for review
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'rights/import_national.py'
+      - '.github/workflows/rights-national.yml'
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install beautifulsoup4 requests
+      - run: python rights/import_national.py
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add rights/national-review.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Save national legislation extraction for editorial review'
+            git pull --rebase
+            git push
+          fi
