@@ -1,0 +1,175 @@
+{
+  "updated": "2026-12-10",
+  "countries": [
+    {
+      "code": "LY",
+      "name": "ليبيا",
+      "treaty": "Libya",
+      "laws": [],
+      "research": "https://www.un.org/development/desa/disabilities/disability-laws-and-acts-by-country-area.html"
+    },
+    {
+      "code": "EG",
+      "name": "مصر",
+      "treaty": "Egypt",
+      "laws": [],
+      "research": "https://www.un.org/development/desa/disabilities/disability-laws-and-acts-by-country-area.html"
+    },
+    {
+      "code": "TN",
+      "name": "تونس",
+      "treaty": "Tunisia",
+      "laws": [],
+      "research": "https://www.un.org/development/desa/disabilities/disability-laws-and-acts-by-country-area.html"
+    },
+    {
+      "code": "DZ",
+      "name": "الجزائر",
+      "treaty": "Algeria",
+      "laws": [],
+      "research": "https://www.un.org/development/desa/disabilities/disability-laws-and-acts-by-country-area.html"
+    },
+    {
+      "code": "MA",
+      "name": "المغرب",
+      "treaty": "Morocco",
+      "laws": [],
+      "research": "https://www.un.org/development/desa/disabilities/disability-laws-and-acts-by-country-area.html"
+    },
+    {
+      "code": "MR",
+      "name": "موريتانيا",
+      "treaty": "Mauritania",
+      "laws": [],
+      "research": "https://www.un.org/development/desa/disabilities/disability-laws-and-acts-by-country-area.html"
+    },
+    {
+      "code": "SA",
+      "name": "السعودية",
+      "treaty": "Saudi Arabia",
+      "laws": [],
+      "research": "https://www.un.org/development/desa/disabilities/disability-laws-and-acts-by-country-area.html"
+    },
+    {
+      "code": "AE",
+      "name": "الإمارات",
+      "treaty": "United Arab Emirates",
+      "laws": [],
+      "research": "https://www.un.org/development/desa/disabilities/disability-laws-and-acts-by-country-area.html"
+    },
+    {
+      "code": "KW",
+      "name": "الكويت",
+      "treaty": "Kuwait",
+      "laws": [],
+      "research": "https://www.un.org/development/desa/disabilities/disability-laws-and-acts-by-country-area.html"
+    },
+    {
+      "code": "QA",
+      "name": "قطر",
+      "treaty": "Qatar",
+      "laws": [
+        {
+          "title": "قانون رقم 22 لسنة 2025 بشأن الأشخاص ذوي الإعاقة",
+          "year": 2025,
+          "url": "https://officialgazette.gov.qa/legislations/law/2025/22/general",
+          "status": "مصدر رسمي مباشر",
+          "note": "النص منشور في الجريدة الرسمية؛ لم تتم بعد مراجعة جميع التعديلات اللاحقة."
+        }
+      ],
+      "research": "https://www.un.org/development/desa/disabilities/disability-laws-and-acts-by-country-area.html"
+    },
+    {
+      "code": "BH",
+      "name": "البحرين",
+      "treaty": "Bahrain",
+      "laws": [],
+      "research": "https://www.un.org/development/desa/disabilities/disability-laws-and-acts-by-country-area.html"
+    },
+    {
+      "code": "OM",
+      "name": "عُمان",
+      "treaty": "Oman",
+      "laws": [],
+      "research": "https://www.un.org/development/desa/disabilities/disability-laws-and-acts-by-country-area.html"
+    },
+    {
+      "code": "JO",
+      "name": "الأردن",
+      "treaty": "Jordan",
+      "laws": [],
+      "research": "https://www.un.org/development/desa/disabilities/disability-laws-and-acts-by-country-area.html"
+    },
+    {
+      "code": "PS",
+      "name": "فلسطين",
+      "treaty": "State of Palestine",
+      "laws": [],
+      "research": "https://www.un.org/development/desa/disabilities/disability-laws-and-acts-by-country-area.html"
+    },
+    {
+      "code": "LB",
+      "name": "لبنان",
+      "treaty": "Lebanon",
+      "laws": [],
+      "research": "https://www.un.org/development/desa/disabilities/disability-laws-and-acts-by-country-area.html"
+    },
+    {
+      "code": "SY",
+      "name": "سوريا",
+      "treaty": "Syrian Arab Republic",
+      "laws": [],
+      "research": "https://www.un.org/development/desa/disabilities/disability-laws-and-acts-by-country-area.html"
+    },
+    {
+      "code": "IQ",
+      "name": "العراق",
+      "treaty": "Iraq",
+      "laws": [
+        {
+          "title": "قانون رقم 11 لسنة 2024 — التعديل الأول للقانون رقم 38 لسنة 2013",
+          "year": 2024,
+          "url": "https://moj.gov.iq/upload/pdf/4778_574.pdf",
+          "status": "مصدر رسمي مباشر",
+          "note": "وثيقة تعديل؛ يجب قراءتها مع القانون الأصلي والتعديلات اللاحقة."
+        }
+      ],
+      "research": "https://www.un.org/development/desa/disabilities/disability-laws-and-acts-by-country-area.html"
+    },
+    {
+      "code": "YE",
+      "name": "اليمن",
+      "treaty": "Yemen",
+      "laws": [],
+      "research": "https://www.un.org/development/desa/disabilities/disability-laws-and-acts-by-country-area.html"
+    },
+    {
+      "code": "SD",
+      "name": "السودان",
+      "treaty": "Sudan",
+      "laws": [],
+      "research": "https://www.un.org/development/desa/disabilities/disability-laws-and-acts-by-country-area.html"
+    },
+    {
+      "code": "SO",
+      "name": "الصومال",
+      "treaty": "Somalia",
+      "laws": [],
+      "research": "https://www.un.org/development/desa/disabilities/disability-laws-and-acts-by-country-area.html"
+    },
+    {
+      "code": "DJ",
+      "name": "جيبوتي",
+      "treaty": "Djibouti",
+      "laws": [],
+      "research": "https://www.un.org/development/desa/disabilities/disability-laws-and-acts-by-country-area.html"
+    },
+    {
+      "code": "KM",
+      "name": "جزر القمر",
+      "treaty": "Comoros",
+      "laws": [],
+      "research": "https://www.un.org/development/desa/disabilities/disability-laws-and-acts-by-country-area.html"
+    }
+  ]
+}
