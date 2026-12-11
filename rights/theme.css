@@ -70,3 +70,14 @@ html{scroll-padding-top:var(--rh-header-offset,160px)!important}
 @media(min-width:1001px){.rights-header .rh-group:not([open])>.rh-dropdown{display:none!important}.rights-header .rh-nav{max-height:none!important}}
 @media(max-width:1000px) and (max-height:400px){.rights-header[data-menu-open="true"]{position:sticky!important;top:0!important}}
 @media print{.rights-header{display:none!important}}
+
+/* Bilingual rights motto — live text, accessible reflow and shared site identity. */
+.rights-header .rh-inner{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);grid-template-areas:"brand slogan tools";align-items:center;gap:clamp(10px,2vw,24px);box-sizing:border-box}
+.rights-header .rh-brand{grid-area:brand;justify-self:start;max-width:100%!important;min-width:0}
+.rights-header .rh-tools{grid-area:tools;justify-self:end;justify-content:flex-end;min-width:0;flex-wrap:wrap}
+.rights-header .rh-slogan{grid-area:slogan;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;padding:5px 0;color:var(--rights-ink);line-height:1.45;overflow-wrap:anywhere}
+.rh-slogan-ar{display:block;font-size:clamp(1.3rem,2.25vw,2.05rem);font-weight:800;line-height:1.4;color:var(--rights-ink)}
+.rh-slogan-en{display:block;font-family:Arial,Tahoma,sans-serif;font-size:.8rem;font-weight:600;letter-spacing:.025em;line-height:1.5;color:var(--rights-blue)}
+@media(max-width:1000px){.rights-header .rh-inner{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto;grid-template-areas:"brand slogan menu" "tools tools tools";gap:6px 12px!important}.rights-header .rh-tools{justify-self:stretch;justify-content:center!important}.rh-slogan-ar{font-size:1.25rem}.rh-slogan-en{font-size:.72rem}}
+@media(max-width:620px){.rights-header .rh-inner{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand menu" "slogan slogan" "tools tools";gap:4px 10px!important}.rights-header .rh-slogan{padding:3px 0 6px}.rh-slogan-ar{font-size:1.2rem}.rh-slogan-en{font-size:.72rem}}
+@media(forced-colors:active){.rh-slogan-ar,.rh-slogan-en{color:CanvasText!important}}
